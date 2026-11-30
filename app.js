@@ -1,6 +1,6 @@
 'use strict';
 // shown at the bottom of the side menu, to check which version a phone is running
-const APP_VERSION = '2026-11-21.9';
+const APP_VERSION = '2026-11-30.1';
 
 /* ---------- data source (swap here for Google Sheets later) ---------- */
 const DataSource = {
@@ -659,7 +659,8 @@ async function viewHotel(id, hotelId) {
 
 /* ---------- Google Sheets backend (apps-script/Code.gs) ---------- */
 // Web-app URL of the deployed Apps Script (…/exec). Empty = not connected yet.
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwau09MYJrEnD-g1ty0_K5eIjtu8AVWsDpRVpAkj-yA8T6Rw6e9vkXZBxvVgVooKKS-Kw/exec';
+// set in config.js
+const SHEET_URL = (window.TRIP_CONFIG && window.TRIP_CONFIG.sheetUrl) || '';
 // Offline-friendly: reads show the copy saved on this device at once and refresh in the background;
 // writes go to an outbox (localStorage) that is sent in order whenever there is a connection.
 const sameRow = (op, r) => (op.match || []).every(m => (r[m] || '') === (op.row[m] || ''));
